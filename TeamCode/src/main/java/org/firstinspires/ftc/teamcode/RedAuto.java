@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.pedropathing.drivetrain.Drivetrain;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.FollowerConstants;
 import com.pedropathing.geometry.BezierCurve;
@@ -8,11 +9,13 @@ import com.pedropathing.geometry.Pose;
 import com.pedropathing.paths.PathChain;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.rowanmcalpin.nextftc.pedro.PedroOpMode;
 
-@Autonomous()
-public class RedAuto extends PedroOpMode {
+import dev.nextftc.ftc.NextFTCOpMode;
+
+@Autonomous(name = "RedAuto")
+public class RedAuto extends NextFTCOpMode {
     private Follower follower;
+    private Drivetrain drivetrain;
     public PathChain MainChain;
 
     private void buildPaths(Follower follower) {
@@ -73,10 +76,6 @@ public class RedAuto extends PedroOpMode {
 
     @Override
     public void onInit() {
-        follower = new Follower{
-            hardwareMap,
-                    FollowerConstants,
-        }
-        buildPaths();
+        buildPaths(follower);
     }
 }

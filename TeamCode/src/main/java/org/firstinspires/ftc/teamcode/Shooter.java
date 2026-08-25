@@ -19,6 +19,7 @@ public class Shooter implements Subsystem {
     public static double ffA = .08;
     private final MotorEx leftShoot = new MotorEx("leftShoot");
     private final MotorEx rightShoot = new MotorEx("rightShoot");
+
     private final MotorGroup shooter = new MotorGroup(leftShoot, rightShoot);
 
     private ControlSystem sC = ControlSystem.builder()
@@ -34,7 +35,7 @@ public class Shooter implements Subsystem {
     public double getTPS() {return shooter.getVelocity();}
     @Override
     public void initialize() {
-
+        rightShoot.reverse();
         shootClose.schedule();
     }
     @Override
