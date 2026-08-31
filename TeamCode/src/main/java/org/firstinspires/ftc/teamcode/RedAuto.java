@@ -1,21 +1,29 @@
 package org.firstinspires.ftc.teamcode;
 
+import static org.firstinspires.ftc.teamcode.pedroPathing.Constants.driveConstants;
+import static org.firstinspires.ftc.teamcode.pedroPathing.Constants.followerConstants;
+import static org.firstinspires.ftc.teamcode.pedroPathing.Constants.localizerConstants;
+import static org.firstinspires.ftc.teamcode.pedroPathing.Constants.pathConstraints;
+
 import com.pedropathing.drivetrain.Drivetrain;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.FollowerConstants;
+import com.pedropathing.ftc.FollowerBuilder;
 import com.pedropathing.geometry.BezierCurve;
 import com.pedropathing.geometry.BezierLine;
 import com.pedropathing.geometry.Pose;
 import com.pedropathing.paths.PathChain;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.teamcode.pedroPathing.Constants;
 
 import dev.nextftc.ftc.NextFTCOpMode;
 
 @Autonomous(name = "RedAuto")
 public class RedAuto extends NextFTCOpMode {
     private Follower follower;
-    private Drivetrain drivetrain;
     public PathChain MainChain;
 
     private void buildPaths(Follower follower) {
@@ -76,6 +84,17 @@ public class RedAuto extends NextFTCOpMode {
 
     @Override
     public void onInit() {
+        follower = Constants.createFollower(hardwareMap);
         buildPaths(follower);
+    }
+
+    @Override
+    public void onStartButtonPressed() {
+        follower.followPath(MainChain);
+    }
+
+    @Override
+    public void onUpdate() {
+        follower.update();
     }
 }
